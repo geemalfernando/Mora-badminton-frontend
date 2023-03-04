@@ -74,7 +74,6 @@
   margin: 20px 10vw;
   padding: 8px 13px;
   font-family: "Hind";
-  font-weight: lighter;
   font-size: 16px;
 }
 
@@ -83,6 +82,15 @@
   border: none;
   background: transparent;
   margin-right: 63px;
+}
+
+.tool-bar a{
+  text-align: left;
+  text-decoration: none;
+  margin-right: 63px;
+  font-family: "Hind";
+  font-size: 16px;
+  color: black;
 }
 
 .tool-bar img {
