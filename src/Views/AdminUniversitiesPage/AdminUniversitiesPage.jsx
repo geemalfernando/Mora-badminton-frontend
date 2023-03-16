@@ -16,7 +16,7 @@ const AdminUniversitiesPage = () => {
         <a href="/admin/universities">Universities</a>
       </div>
       <div className={`${styles["tool-bar"]}`}>
-            Universities registered in each year are listed under the folder indicating the year.
+            Universities that were registered in each year are listed under the folder indicating the year.
       </div>
       <div className={`${styles["folder-container"]}`}>
         {years.map((year,index) => (
