@@ -102,7 +102,7 @@ const AdminUniversitiesViewYearPage = () => {
                 alt=""
                 style={{ width: "15px" }}
                 className={`${styles["user-type-arrow"]}`}
-                id={"arrow" + university.name}
+                id={"arrow" + university.name.split(" ").join("")}
               />
               <img
                 src={require("../../assests/images/players.png")}
