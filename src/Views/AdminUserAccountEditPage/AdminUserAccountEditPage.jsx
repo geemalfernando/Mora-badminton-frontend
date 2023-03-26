@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { Modal } from "react-bootstrap";
 import { Form, Input } from "reactstrap";
@@ -17,6 +17,17 @@ const AdminUserAccountEditPage = () => {
     contactNumber: "0764197848",
   });
 
+  const [passwords, setPasswords] = useState({
+    oldPassword: "",
+    newPassword: "",
+    confirmedNewPassword: "",
+  });
+
+  const userRoles = ["Admin", "Umpire", "Table Organizer", "Organizer"];
+  const [selectedUserRoles, setSelectedUserRoles] = useState([]);
+
+  const [isDropdownExpanded, setIsDropdownExpanded] = useState(false);
+
   const [show, setShow] = useState(false);
 
   const handleClose = (e) => {
@@ -34,29 +45,41 @@ const AdminUserAccountEditPage = () => {
 
   const editUser = (e) => {
     e.preventDefault();
-    console.log(userDetails)
-  }
+    console.log(userDetails);
+  };
+
+  const selectRole = (e, userRole) => {
+    e.preventDefault();
+    if (selectedUserRoles.includes(userRole)) {
+      setSelectedUserRoles(
+        selectedUserRoles.filter((role) => {
+          return role != userRole;
+        })
+      );
+    } else {
+      setSelectedUserRoles(selectedUserRoles.concat([userRole]));
+    }
+  };
+
+  useEffect(() => {
+    setSelectedUserRoles(userDetails.role.split(","));
+  }, []);
 
   return (
     <div className={`${styles["account-container"]}`}>
-
       <ProfileHeader user_type={"admin"} />
       <ProfileNavbar page="user_accounts" />
 
       <div className={`${styles["main-title"]}`}>
         <a href="/admin/user-accounts">User Accounts</a>
-        <img
-          src={require("../../assests/images/forward_arrow.png")}
-          alt=""
-        />{" "}
+        <img src={require("../../assests/images/forward_arrow.png")} alt="" />{" "}
         <a href={"/admin/user-accounts/" + user} style={{ fontSize: "18px" }}>
           {userDetails.name}
         </a>
       </div>
       <div className={`${styles["tool-bar"]}`}>
         <button onClick={handleShow}>
-          <img src={require("../../assests/images/delete.png")} alt="" /> Delete
-          Account
+          <img src={require("../../assests/images/delete.png")} alt="" /> Delete Account
         </button>
       </div>
       <div className={`${styles["profile-container"]}`}>
@@ -72,9 +95,7 @@ const AdminUserAccountEditPage = () => {
                 className={`${styles["form-input"]}`}
                 value={userDetails.name}
                 placeholder="Enter your name.."
-                onChange={(e) =>
-                  setUserdetails({ ...userDetails, name: e.target.value })
-                }
+                onChange={(e) => setUserdetails({ ...userDetails, name: e.target.value })}
               />
             </div>
           </div>
@@ -83,14 +104,12 @@ const AdminUserAccountEditPage = () => {
           <div className={`${styles["profile-field-container"]}`}>
             <div className={`${styles["profile-field-name"]}`}>Email</div>
             <div className={`${styles["profile-field-value"]}`}>
-            <input
+              <input
                 type="email"
                 className={`${styles["form-input"]}`}
                 value={userDetails.email}
                 placeholder="Enter your email.."
-                onChange={(e) =>
-                  setUserdetails({ ...userDetails, email: e.target.value })
-                }
+                onChange={(e) => setUserdetails({ ...userDetails, email: e.target.value })}
               />
             </div>
           </div>
@@ -98,15 +117,32 @@ const AdminUserAccountEditPage = () => {
           <div className={`${styles["profile-field-container"]}`}>
             <div className={`${styles["profile-field-name"]}`}>User Roles</div>
             <div className={`${styles["profile-field-value"]}`}>
-              <input
-                type="text"
-                className={`${styles["form-input"]}`}
-                value={userDetails.role.split(",").join(" , ")}
-                placeholder="Enter your roles.."
-                onChange={(e) =>
-                  setUserdetails({ ...userDetails, roles: e.target.value })
-                }
-              />
+              <div
+                className={`${styles["multiple-dropdown"]}`}
+                onClick={(e) => setIsDropdownExpanded(!isDropdownExpanded)}
+              >
+                {selectedUserRoles.length === 0
+                  ? "Select the user roles.."
+                  : selectedUserRoles.join(",")}
+                <img src={require("../../assests/images/down_arrow.png")} alt="" />
+              </div>
+
+              {isDropdownExpanded && (
+                <div className={`${styles["drop-down-items"]}`}>
+                  {userRoles.map((role, index) => (
+                    <div
+                      className={`${styles["drop-down-item"]}`}
+                      style={{
+                        background: selectedUserRoles.includes(role) ? "#ececf2" : "transparent",
+                      }}
+                      key={index}
+                      onClick={(e) => selectRole(e, role)}
+                    >
+                      {role}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
           <hr />
@@ -114,31 +150,41 @@ const AdminUserAccountEditPage = () => {
           <div className={`${styles["profile-field-container"]}`}>
             <div className={`${styles["profile-field-name"]}`}>Password</div>
             <div className={`${styles["profile-field-value"]}`}>
-            <input
+              Enter your old password:
+              <input
                 type="password"
                 className={`${styles["form-input"]}`}
-                value={userDetails.password}
-                placeholder="Enter your password.."
-                onChange={(e) =>
-                  setUserdetails({ ...userDetails, roles: e.target.value })
-                }
+                style={{ marginBottom: "10px" }}
+                value={passwords.oldPassword}
+                onChange={(e) => setPasswords({ ...passwords, oldPassword: e.target.value })}
+              />
+              Enter your new password:
+              <input
+                type="password"
+                style={{ marginBottom: "10px" }}
+                className={`${styles["form-input"]}`}
+                value={passwords.newPassword}
+                onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })}
+              />
+              Confirm your new password:
+              <input
+                type="password"
+                className={`${styles["form-input"]}`}
+                value={passwords.confirmedNewPassword}
+                onChange={(e) => setPasswords({ ...passwords, confirmedNewPassword: e.target.value })}
               />
             </div>
           </div>
           <hr />
           <div className={`${styles["profile-field-container"]}`}>
-            <div className={`${styles["profile-field-name"]}`}>
-              Contact Number
-            </div>
+            <div className={`${styles["profile-field-name"]}`}>Contact Number</div>
             <div className={`${styles["profile-field-value"]}`}>
-            <input
+              <input
                 type="text"
                 className={`${styles["form-input"]}`}
                 value={userDetails.contactNumber}
                 placeholder="Enter your contact number.."
-                onChange={(e) =>
-                  setUserdetails({ ...userDetails, contactNumber: e.target.value })
-                }
+                onChange={(e) => setUserdetails({ ...userDetails, contactNumber: e.target.value })}
               />
             </div>
           </div>

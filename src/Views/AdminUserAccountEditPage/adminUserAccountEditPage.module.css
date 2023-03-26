@@ -113,8 +113,38 @@
   width: 160px;
 }
 
+.multiple-dropdown {
+  font-size: 18px;
+  font-family: "Hind";
+  padding: 5px;
+  margin: 5px 0;
+  border: 1px solid #d7d8ed;
+  color: #939396;
+  align-items: center;
+  cursor: pointer;
+}
+
+.multiple-dropdown img {
+  width: 13px;
+  float: right;
+  margin-top: 1%;
+}
+
+.drop-down-items{
+  border: 1px solid #d7d8ed;
+  padding: 10px;
+}
+
+.drop-down-item{
+  font-size: 16px;
+  font-family: "Hind";
+  padding: 5px;
+  border-bottom: 1px solid #d7d8ed;
+  cursor: pointer;
+}
+
 @media only screen and (max-width: 460px) {
-    .profile-field-container{
-        display: block;
-    }
+  .profile-field-container {
+    display: block;
+  }
 }
